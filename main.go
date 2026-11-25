@@ -39,7 +39,7 @@ func main() {
 		Description: "Spell tracking throughout the Harry Potter saga",
 		Services: []application.Service{
 			application.NewService(&GreetService{}),
-			application.NewService(&SpellsService{}),
+			application.NewService(NewSpellsService()),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
