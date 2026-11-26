@@ -9,5 +9,10 @@ export {
 };
 
 export type {
-    Spell
+    Book,
+    BookCast,
+    Cast,
+    House,
+    Spell,
+    Wizard
 } from "./models.js";

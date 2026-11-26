@@ -28,7 +28,16 @@ func init() {
 // and starts a goroutine that emits a time-based event every second. It subsequently runs the application and
 // logs any error that might occur.
 func main() {
+	db, error := OpenDB()
+	if error != nil {
+		log.Fatal(error)
+	}
 
+	sqlDB, error := db.DB()
+	if error != nil {
+		log.Fatal(error)
+	}
+	defer sqlDB.Close()
 	// Create a new Wails application by providing the necessary options.
 	// Variables 'Name' and 'Description' are for application metadata.
 	// 'Assets' configures the asset server with the 'FS' variable pointing to the frontend files.
@@ -39,7 +48,7 @@ func main() {
 		Description: "Spell tracking throughout the Harry Potter saga",
 		Services: []application.Service{
 			application.NewService(&GreetService{}),
-			application.NewService(NewSpellsService()),
+			application.NewService(NewSpellsService(db)),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
@@ -79,10 +88,10 @@ func main() {
 	}()
 
 	// Run the application. This blocks until the application has been exited.
-	err := app.Run()
+	error = app.Run()
 
 	// If an error occurred while running the application, log it and exit.
-	if err != nil {
-		log.Fatal(err)
+	if error != nil {
+		log.Fatal(error)
 	}
 }

@@ -15,3 +15,24 @@ import * as $models from "./models.js";
 export function GetAll(): $CancellablePromise<$models.Spell[] | null> {
     return $Call.ByID(558077433);
 }
+
+/**
+ * Return a spell
+ */
+export function GetSpellByID(id: number): $CancellablePromise<$models.Spell | null> {
+    return $Call.ByID(329062076, id);
+}
+
+/**
+ * Return a wizard/witch's spells
+ */
+export function GetSpellsByWizard(name: string): $CancellablePromise<$models.Spell[] | null> {
+    return $Call.ByID(4017156019, name);
+}
+
+/**
+ * Return Wizards
+ */
+export function GetWizards(): $CancellablePromise<$models.Wizard[] | null> {
+    return $Call.ByID(2937429098);
+}

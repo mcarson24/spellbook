@@ -1,38 +1,74 @@
 package main
 
 import (
-	"math/rand"
+	"gorm.io/gorm"
 )
 
-type Spell struct {
-	ID			int64 	`json:"id"`
-	Name		string	`json:"name"`
-	Incantation	string 	`json:"incantation"`
-}
-
 type SpellsService struct {
-	spells []Spell
+	db 	*gorm.DB
 }
 
-func NewSpellsService() *SpellsService {
-	s := &SpellsService{
-		spells: make([]Spell, 0),
-	}
-
-	s.spells = append(s.spells, Spell{
-		ID:          int64(generateID()),
-		Name:        "Disarming Charm",
-		Incantation: "Expelliarmus",
-	})
-
-	return s
+func NewSpellsService(db *gorm.DB) *SpellsService {
+	return &SpellsService{db: db}
 }
 
 // Return all spells
-func (s *SpellsService) GetAll() []Spell {
-	return s.spells
+func (s *SpellsService) GetAll() ([]Spell, error) {
+	spells := make([]Spell, 0)
+
+	if error := s.db.Order("id").
+		Preload("Casts.Wizard").
+		Preload("Casts.Occurences.Book").
+		Find(&spells).Error; error != nil {
+		return nil, error
+	}
+
+	return spells, nil
 }
 
-func generateID() int {
-	return rand.Intn(1000)
+// Return a spell
+func (s *SpellsService) GetSpellByID(id uint) (*Spell, error) {
+	var spell Spell
+	err := s.db.
+		Preload("Casts.Wizard").
+		Preload("Casts.Occurences.Book").
+		First(&spell, id).Error
+	if err != nil {
+		return nil, err
+	}
+
+	return &spell, nil
+}
+
+// Return a wizard/witch's spells
+func (s *SpellsService) GetSpellsByWizard(name string) ([]Spell, error) {
+	var spells []Spell
+
+	err := s.db.
+		Preload("Wizards.Houses").
+		Preload("Wizards.Casts.Spells").
+		Error
+	if err != nil {
+		return nil, err
+	}
+
+	return spells, nil
+}
+
+// Return Wizards
+func (s *SpellsService) GetWizards() ([]Wizard, error) {
+	var wizards []Wizard
+
+	err := s.db.
+		Preload("House").
+		Preload("Casts.Spell").
+		Preload("Casts.Occurences.Book").
+		Find(&wizards).
+		Error
+
+	if err != nil {
+		return nil, err
+	}
+
+	return wizards, nil
 }
