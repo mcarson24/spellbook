@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+@source inline("bg-gryffindor bg-slytherin bg-ravenclaw bg-hufflepuff");
+
+@theme {
+  --color-gryffindor: #740001;
+  --color-slytherin: #1a472a;
+  --color-ravenclaw: #0e1a40;
+  --color-hufflepuff: #ffd800;
+}

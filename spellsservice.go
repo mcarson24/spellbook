@@ -31,6 +31,7 @@ func (s *SpellsService) GetSpellByID(id uint) (*Spell, error) {
 	var spell Spell
 	err := s.db.
 		Preload("Casts.Wizard").
+		Preload("Casts.Spell").
 		Preload("Casts.Occurences.Book").
 		First(&spell, id).Error
 	if err != nil {
@@ -45,7 +46,7 @@ func (s *SpellsService) GetSpellsByWizard(name string) ([]Spell, error) {
 	var spells []Spell
 
 	err := s.db.
-		Preload("Wizards.Houses").
+		Preload("Wizards.House").
 		Preload("Wizards.Casts.Spells").
 		Error
 	if err != nil {
