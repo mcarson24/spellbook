@@ -37,7 +37,14 @@ export interface Spell {
     "id": number;
     "name": string;
     "incantation": string | null;
+    "category_id": number | null;
+    "category": SpellCategory | null;
     "casts": Cast[] | null;
+}
+
+export interface SpellCategory {
+    "id": number;
+    "name": string;
 }
 
 export interface Wizard {

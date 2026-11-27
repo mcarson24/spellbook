@@ -7,7 +7,10 @@ import (
 
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
+
+	"changeme/migrations"
 )
+
 func OpenDB() (*gorm.DB, error) {
 	configDir, err := os.UserConfigDir()
 
@@ -20,8 +23,9 @@ func OpenDB() (*gorm.DB, error) {
 		return nil, fmt.Errorf("create database directory: %w", err)
 	}
 
-	db, err:= gorm.Open(
-		sqlite.Open(filepath.Join(dbDir, "spells.db")),
+	dbPath := filepath.Join(dbDir, "spells.db")
+	db, err := gorm.Open(
+		sqlite.Open(dbPath+"?_foreign_keys=on"),
 		&gorm.Config{},
 	)
 	if err != nil {
@@ -34,7 +38,7 @@ func OpenDB() (*gorm.DB, error) {
 	}
 	sqlDB.SetMaxOpenConns(1)
 
-	if err := db.AutoMigrate(); err != nil {
+	if err := migrations.Run(db); err != nil {
 		sqlDB.Close()
 		return nil, fmt.Errorf("migrate database: %w", err)
 	}

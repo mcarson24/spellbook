@@ -14,5 +14,6 @@ export type {
     Cast,
     House,
     Spell,
+    SpellCategory,
     Wizard
 } from "./models.js";
