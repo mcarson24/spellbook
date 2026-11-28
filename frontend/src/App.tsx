@@ -22,14 +22,14 @@ export default () => {
   }, [])
 
   return (
-    <div className="w-full mt-7.5 m-2.5">
+    <div className="mt-7.5 m-2.5">
       <h1 className="text-4xl text-red-700 font-bold">Spells</h1>
-      <div className="grid grid-cols-4 grid-rows-4 gap-2">
+      <div className="grid grid-cols-4 grid-rows-4 gap-2 p-2">
         {wizards.map((wizard) => (
           <div
             onClick={() => setCurrentWizard(wizard)}
             key={wizard.id}
-            className={`my-1.5 hover:cursor-pointer ${currentWizard?.id == wizard.id ? "font-bold" : "font-normal"}`}
+            className={`m-1.5 hover:cursor-pointer ${currentWizard?.id == wizard.id ? "font-bold" : "font-normal"}`}
           >
             {wizard.name} <HousePill house={wizard.house.name}></HousePill>
           </div>
