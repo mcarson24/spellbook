@@ -113,6 +113,51 @@ func Run(db *gorm.DB) error {
 				}
 		}
 
+		for _, cast := range []struct {
+			Wizard	string
+			Spell	string
+		}{
+			{"Harry Potter", "Disarming Charm"},
+			{"Hermione Granger", "Disarming Charm"},
+			{"Harry Potter", "Mending Charm"},
+		} {
+			var spell struct {
+				ID uint
+			}
+
+			if err := tx.Table("spells").
+				Where("name = ?", cast.Spell).
+				First(&spell).Error; err != nil {
+					return fmt.Errorf("find spell %q: %w", cast.Spell, err)
+				}
+
+			var wizard struct {
+				ID	uint
+			}
+
+			if err := tx.Table("wizards").
+				Where("name = ?", cast.Wizard).
+				First(&wizard).Error; err != nil {
+					return fmt.Errorf("find wizard %q: %w", cast.Wizard, err)
+				}
+			
+			var record struct {
+				ID			uint
+				WizardID	uint
+				SpellID		uint
+			}
+
+			if err := tx.Table("casts").
+				Where("wizard_id = ? AND spell_id = ?", wizard.ID, spell.ID).
+				Attrs(map[string]interface{}{
+					"wizard_id": wizard.ID,
+					"spell_id": spell.ID,
+				}).
+				FirstOrCreate(&record).Error; err != nil {
+					return fmt.Errorf("seed cast for %q using %q: %w", cast.Wizard, cast.Spell, err)
+				}
+
+		}
 		return nil
 	})
 }
