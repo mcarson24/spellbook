@@ -28,7 +28,7 @@ type House struct {
 }
 
 type Book struct {
-	ID    uint   `gorm:"primaryKey"`
+	ID    uint   `gorm:"primaryKey" json:"id"`
 	Title string `json:"title"`
 }
 
