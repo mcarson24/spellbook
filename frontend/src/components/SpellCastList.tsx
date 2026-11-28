@@ -1,5 +1,5 @@
 import { type Wizard } from "../../bindings/changeme"
-import { SpellCard } from "./Spell"
+import { SpellCard } from "./SpellCard"
 
 type SpellCastListProps = {
   wizard: Wizard
@@ -12,14 +12,7 @@ export const SpellCastList = ({ wizard }: SpellCastListProps) => (
         <h1 className="text-2xl">Spells Cast by {wizard.name}</h1>
 
         {wizard.casts?.map((cast) => (
-          <div>
-            <SpellCard spell={cast.spell} />
-            <ul className="italic">
-              {cast.occurences?.map((occurence) => (
-                <li>{occurence.book.title}</li>
-              ))}
-            </ul>
-          </div>
+          <SpellCard cast={cast} />
         ))}
       </div>
     ) : (

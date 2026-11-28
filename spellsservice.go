@@ -30,8 +30,9 @@ func (s *SpellsService) GetAll() ([]Spell, error) {
 func (s *SpellsService) GetSpellByID(id uint) (*Spell, error) {
 	var spell Spell
 	err := s.db.
+		Preload("Category").
 		Preload("Casts.Wizard").
-		Preload("Casts.Spell").
+		Preload("Casts").
 		Preload("Casts.Occurences.Book").
 		First(&spell, id).Error
 	if err != nil {
@@ -47,7 +48,7 @@ func (s *SpellsService) GetSpellsByWizard(name string) ([]Spell, error) {
 
 	err := s.db.
 		Preload("Wizards.House").
-		Preload("Wizards.Casts.Spells").
+		Preload("Wizards.Casts.Spells.Category").
 		Error
 	if err != nil {
 		return nil, err
@@ -62,7 +63,7 @@ func (s *SpellsService) GetWizards() ([]Wizard, error) {
 
 	err := s.db.
 		Preload("House").
-		Preload("Casts.Spell").
+		Preload("Casts.Spell.Category").
 		Preload("Casts.Occurences.Book").
 		Find(&wizards).
 		Error

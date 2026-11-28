@@ -1,10 +1,16 @@
 @import "tailwindcss";
 
 @source inline("bg-gryffindor bg-slytherin bg-ravenclaw bg-hufflepuff");
+@source inline("bg-charm bg-curse");
 
 @theme {
+  /* House main colors */
   --color-gryffindor: #740001;
   --color-slytherin: #1a472a;
   --color-ravenclaw: #0e1a40;
   --color-hufflepuff: #ffd800;
+
+  /* Spell-type colors */
+  --color-curse: var(--color-emerald-400);
+  --color-charm: var(--color-orange-400);
 }
