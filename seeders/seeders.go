@@ -181,7 +181,7 @@ func Run(db *gorm.DB) error {
 				"book_id": book_cast.BookID,
 			}).
 			FirstOrCreate(&record).Error; err != nil {
-				return fmt.Errorf("seed books_cast for %q using %q: %w", book_cast.CastID, book_cast.CastID, err)
+				return fmt.Errorf("seed books_cast for %d using %q: %w", book_cast.CastID, book_cast.CastID, err)
 			}
 		}
 
