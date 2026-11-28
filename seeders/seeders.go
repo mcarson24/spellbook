@@ -158,6 +158,33 @@ func Run(db *gorm.DB) error {
 				}
 
 		}
+
+		for _, book_cast := range []struct {
+			CastID	uint
+			BookID	uint
+		} {
+			{1, 7},
+			{2, 2},
+			{3, 6},
+		} {
+
+		var record struct {
+			ID		uint
+			BookID	uint
+			CastID	uint
+		}
+
+		if err := tx.Table("books_casts").
+			Where("cast_id = ? AND book_id = ?", book_cast.CastID, book_cast.BookID).
+			Attrs(map[string]interface{}{
+				"cast_id": book_cast.CastID,
+				"book_id": book_cast.BookID,
+			}).
+			FirstOrCreate(&record).Error; err != nil {
+				return fmt.Errorf("seed books_cast for %q using %q: %w", book_cast.CastID, book_cast.CastID, err)
+			}
+		}
+
 		return nil
 	})
 }
