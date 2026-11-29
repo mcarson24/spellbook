@@ -59,7 +59,7 @@ export const SpellCard = ({ cast }: SpellProps) => {
 
   return (
     <div className="flex min-h-52 flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none dark:hover:border-slate-700">
-      <div className="mb-5 flex items-start justify-between gap-3">
+      <div className="mb-2 flex items-start justify-between gap-3">
         <p className="font-serif text-xl leading-snug text-slate-900 dark:text-slate-100">
           {cast.spell.name}
         </p>
@@ -74,7 +74,7 @@ export const SpellCard = ({ cast }: SpellProps) => {
           </span>
         )}
       </div>
-      <div className="flex flex-wrap gap-2 text-slate-500 dark:text-slate-400">
+      <div className="flex flex-wrap gap-2 mb-2 text-slate-500 dark:text-slate-400">
         {bookCasts.map(([key, { book, count }]) => (
           <div
             key={key}
