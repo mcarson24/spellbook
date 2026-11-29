@@ -29,7 +29,7 @@ export default () => {
           <div
             onClick={() => setCurrentWizard(wizard)}
             key={wizard.id}
-            className={`m-1.5 hover:cursor-pointer ${currentWizard?.id == wizard.id ? "font-bold" : "font-normal"}`}
+            className={`m-1.5 hover:cursor-pointer hover:text-lg ${currentWizard?.id == wizard.id ? "font-bold text-lg" : "font-normal text-md"}`}
           >
             {wizard.name} <HousePill house={wizard.house.name}></HousePill>
           </div>
