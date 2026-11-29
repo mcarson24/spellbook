@@ -27,13 +27,6 @@ const categoryStyles: Record<string, string> = {
 export const SpellCard = ({ cast }: SpellProps) => {
   const [currentBook, setCurrentBook] = useState<Book | null>(null)
 
-  useEffect(() => {
-    const componentDidUpdate = () => {
-      // console.log(cast)
-    }
-    void componentDidUpdate()
-  }, [cast])
-
   const groupCasts = new Map<
     string,
     { book: BookCast["book"]; count: number }
