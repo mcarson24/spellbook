@@ -1,5 +1,26 @@
 import { type Wizard } from "../../bindings/changeme"
 import { SpellCard } from "./SpellCard"
+import { Bar } from "react-chartjs-2"
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  BarElement,
+  Filler,
+  Tooltip,
+  Legend,
+} from "chart.js"
+
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  BarElement,
+  Filler,
+  Tooltip,
+  Legend,
+)
 
 type SpellCastListProps = {
   wizard: Wizard
@@ -10,6 +31,12 @@ export const SpellCastList = ({ wizard }: SpellCastListProps) => {
     (sum, cast) => sum + (cast.occurences?.length ?? 0),
     0,
   )
+
+  const spellTypeColors: Record<string, string> = {
+    curse: "#10B981",
+    charm: "#F59E0B",
+    hex: "#0EA5E9",
+  }
 
   return (
     <div>
@@ -42,6 +69,78 @@ export const SpellCastList = ({ wizard }: SpellCastListProps) => {
           No spells cast by {wizard.name}
         </p>
       )}
+      {wizard.casts?.length ? (
+        <div className="mt-8 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+          <h3 className="mb-4 font-serif text-xl text-slate-900 dark:text-slate-100">
+            Cast counts
+          </h3>
+          <div className="relative h-64">
+            <Bar
+              datasetIdKey="id"
+              data={{
+                labels: wizard.casts.map((cast) => String(cast.spell.name)),
+                datasets: [
+                  {
+                    label: "Cast occurrences",
+                    data: wizard.casts.map(
+                      (cast) => cast.occurences?.length ?? 0,
+                    ),
+                    backgroundColor: (context) => {
+                      const spellType = String(
+                        wizard.casts?.[context.dataIndex]?.spell.category
+                          ?.name ?? "",
+                      ).toLowerCase()
+
+                      if (spellTypeColors[spellType]) {
+                        return spellTypeColors[spellType]
+                      }
+
+                      const label = String(
+                        context.chart.data.labels?.[context.dataIndex] ?? "",
+                      )
+
+                      const colorIndex =
+                        [...label].reduce(
+                          (hash, character) => hash + character.charCodeAt(0),
+                          0,
+                        ) % Object.keys(spellTypeColors).length
+                      return Object.values(spellTypeColors)[colorIndex]
+                    },
+                  },
+                ],
+              }}
+              options={{
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                  y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 },
+                  },
+                },
+                plugins: {
+                  legend: { display: false },
+                  tooltip: {
+                    callbacks: {
+                      title: (items) => String(items[0]?.label ?? ""),
+                      label: (context) => {
+                        const count = Number(context.parsed.y)
+                        const percentage = (
+                          (count / totalSpellsCount) *
+                          100
+                        ).toFixed(2)
+                        return String(
+                          percentage + `% of ${totalSpellsCount} spells cast`,
+                        )
+                      },
+                    },
+                  },
+                },
+              }}
+            />
+          </div>
+        </div>
+      ) : null}
     </div>
   )
 }
