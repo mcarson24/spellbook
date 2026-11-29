@@ -72,7 +72,7 @@ export const SpellCastList = ({ wizard }: SpellCastListProps) => {
       {wizard.casts?.length ? (
         <div className="mt-8 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
           <h3 className="mb-4 font-serif text-xl text-slate-900 dark:text-slate-100">
-            Cast counts
+            {totalSpellsCount} spells casts
           </h3>
           <div className="relative h-64">
             <Bar

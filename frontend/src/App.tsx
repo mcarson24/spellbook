@@ -8,6 +8,7 @@ import "./styles.css"
 export default () => {
   const [wizards, setWizards] = useState<Wizard[]>([])
   const [currentWizard, setCurrentWizard] = useState<Wizard | null>(null)
+  const [showOrderByMenu, setShowOrderByMenu] = useState<boolean>(false)
 
   useEffect(() => {
     const componentDidMount = async () => {
@@ -34,9 +35,52 @@ export default () => {
           Explore the magic, one wizard at a time.
         </p>
       </header>
-      <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-        Choose a wizard
-      </p>
+      <div className="relative flex justify-between items-center mb-2 text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+        <p className="inline-flex items-center">Choose a wizard</p>
+        <button
+          id="dropdownDelayButton"
+          data-dropdown-toggle="dropdownDelay"
+          data-dropdown-delay="500"
+          data-dropdown-trigger="hover"
+          className="inline-flex items-center justify-center rounded-base px-4 py-2.5 uppercase hover:cursor-pointer"
+          type="button"
+          onClick={() => setShowOrderByMenu(!showOrderByMenu)}
+        >
+          Order By
+          <svg
+            className="w-4 h-4 ms-1.5 -me-0.5"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="m19 9-7 7-7-7"
+            />
+          </svg>
+        </button>
+        {showOrderByMenu && (
+          <div className="absolute right-0 top-full z-10 mt-1 w-44 rounded-xl dark:bg-slate-950 border dark:border-slate-800 shadow-lg">
+            <ul className="p-2 text-sm text-body font-medium">
+              <li>
+                <a
+                  href="#"
+                  className="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded-base"
+                >
+                  House
+                </a>
+              </li>
+            </ul>
+          </div>
+        )}
+      </div>
+
       <div className="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {wizards.map((wizard) => (
           <button
