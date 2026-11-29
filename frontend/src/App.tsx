@@ -24,7 +24,7 @@ export default () => {
   return (
     <div className="mt-7.5 m-2.5">
       <h1 className="text-4xl text-red-700 font-bold">Spells</h1>
-      <div className="grid grid-cols-4 grid-rows-4 gap-2 p-2">
+      <div className="grid grid-cols-4 grid-rows-4 gap-2 p-1">
         {wizards.map((wizard) => (
           <div
             onClick={() => setCurrentWizard(wizard)}

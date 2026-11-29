@@ -1,6 +1,11 @@
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { BookIcon } from "./BookIcon"
-import { type Spell, type Wizard, type BookCast } from "../../bindings/changeme"
+import {
+  type Book,
+  type Spell,
+  type Wizard,
+  type BookCast,
+} from "../../bindings/changeme"
 
 type Cast = {
   wizard: Wizard
@@ -13,6 +18,8 @@ type SpellProps = {
 }
 
 export const SpellCard = ({ cast }: SpellProps) => {
+  const [currentBook, setCurrentBook] = useState<Book | null>(null)
+
   useEffect(() => {
     const componentDidUpdate = () => {
       // console.log(cast)
@@ -45,16 +52,22 @@ export const SpellCard = ({ cast }: SpellProps) => {
 
   return (
     <div
-      className={`flex flex-col rounded-md p-2 shadow-md bg-${cast.spell.category?.name.toLowerCase() ?? "bg-yellow-100"}`}
+      className={`h-48 flex flex-col rounded-md p-2.5 shadow-md bg-${cast.spell.category?.name.toLowerCase() ?? "bg-yellow-100"}`}
     >
       <p className="font-bold text-xl mb-3">{cast.spell.name}</p>
       <div className="grid grid-cols-6 grid-rows-3 gap-4 text-3xl text-mist-700">
         {bookCasts.map(([key, { book, count }]) => (
-          <div key={key} className="flex items-center gap-1">
-            <BookIcon book={book} />
+          <div
+            key={key}
+            className="flex items-center gap-1  hover:text-yellow-800"
+          >
+            <BookIcon onSetCurrentBook={setCurrentBook} book={book} />
             <span className="text-sm">{count > 1 ? "x" + count : ""}</span>
           </div>
         ))}
+      </div>
+      <div className="text-md">
+        {currentBook && <p>{currentBook?.title ?? ""}</p>}
       </div>
     </div>
   )

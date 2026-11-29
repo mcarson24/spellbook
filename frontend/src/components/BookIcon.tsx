@@ -15,6 +15,16 @@ const book_icons: Record<number, JSX.Element> = {
 
 type BookIconProps = {
   book: Book
+  onSetCurrentBook: Function
 }
 
-export const BookIcon = ({ book }: BookIconProps) => <>{book_icons[book.id]}</>
+export const BookIcon = ({ book, onSetCurrentBook }: BookIconProps) => (
+  <span
+    title={book.title}
+    className="inline-flex"
+    onMouseOver={() => onSetCurrentBook(book)}
+    onMouseLeave={() => onSetCurrentBook(null)}
+  >
+    {book_icons[book.id]}
+  </span>
+)
