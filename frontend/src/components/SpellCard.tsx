@@ -58,9 +58,7 @@ export const SpellCard = ({ cast }: SpellProps) => {
   )
 
   return (
-    <div
-      className="flex min-h-52 flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none dark:hover:border-slate-700"
-    >
+    <div className="flex min-h-52 flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none dark:hover:border-slate-700">
       <div className="mb-5 flex items-start justify-between gap-3">
         <p className="font-serif text-xl leading-snug text-slate-900 dark:text-slate-100">
           {cast.spell.name}
@@ -83,9 +81,7 @@ export const SpellCard = ({ cast }: SpellProps) => {
             className="flex items-center gap-1 rounded-lg bg-slate-50 pr-2 transition-colors hover:text-amber-700 focus-within:text-amber-700 dark:bg-slate-800/60 dark:hover:text-amber-300 dark:focus-within:text-amber-300"
           >
             <BookIcon onSetCurrentBook={setCurrentBook} book={book} />
-            {count > 1 && (
-              <span className="text-xs font-medium tabular-nums">×{count}</span>
-            )}
+            <span className="text-xs font-medium tabular-nums">×{count}</span>
           </div>
         ))}
       </div>
