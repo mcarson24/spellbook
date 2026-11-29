@@ -6,18 +6,27 @@ type SpellCastListProps = {
 }
 
 export const SpellCastList = ({ wizard }: SpellCastListProps) => (
-  <div className="px-2">
+  <div>
     {wizard.casts?.length ? (
       <div className="flex flex-col">
-        <h1 className="text-2xl">Spells Cast by {wizard.name}</h1>
-        <div className="grid grid-cols-3 grid-rows-3 gap-5">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-serif text-2xl text-slate-900 dark:text-slate-100">
+            Spells cast by {wizard.name}
+          </h2>
+          <span className="text-xs text-slate-500 dark:text-slate-400">
+            {wizard.casts.length} {wizard.casts.length === 1 ? "spell" : "spells"}
+          </span>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {wizard.casts?.map((cast) => (
-            <SpellCard cast={cast} />
+            <SpellCard key={cast.id} cast={cast} />
           ))}
         </div>
       </div>
     ) : (
-      <p>No spells cast by {wizard.name}</p>
+      <p className="rounded-xl border border-dashed border-slate-300 px-6 py-12 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+        No spells cast by {wizard.name}
+      </p>
     )}
   </div>
 )

@@ -22,17 +22,39 @@ export default () => {
   }, [])
 
   return (
-    <div className="mt-7.5 m-2.5">
-      <h1 className="text-4xl text-red-700 font-bold">Spells</h1>
-      <div className="grid grid-cols-4 grid-rows-4 gap-2 p-1">
+    <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-12">
+      <header className="mb-8 border-b border-slate-200 pb-6 dark:border-slate-800">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.24em] text-amber-700 dark:text-amber-400">
+          The Standard Book of Spells
+        </p>
+        <h1 className="font-serif text-4xl font-semibold tracking-tight text-slate-950 dark:text-slate-50 sm:text-5xl">
+          Magic<span className="text-amber-600 dark:text-amber-400">.</span>
+        </h1>
+        <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+          Explore the magic, one wizard at a time.
+        </p>
+      </header>
+      <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+        Choose a wizard
+      </p>
+      <div className="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {wizards.map((wizard) => (
-          <div
+          <button
+            type="button"
             onClick={() => setCurrentWizard(wizard)}
             key={wizard.id}
-            className={`m-1.5 hover:cursor-pointer hover:text-lg ${currentWizard?.id == wizard.id ? "font-bold text-lg" : "font-normal text-md"}`}
+            aria-pressed={currentWizard?.id === wizard.id}
+            className={`flex min-h-24 cursor-pointer flex-col items-start justify-between gap-3 rounded-xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 ${
+              currentWizard?.id === wizard.id
+                ? "border-amber-500 bg-amber-50 ring-1 ring-amber-500/20 dark:border-amber-400/60 dark:bg-amber-400/10 dark:ring-amber-400/10"
+                : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-600 dark:hover:bg-slate-800"
+            }`}
           >
-            {wizard.name} <HousePill house={wizard.house.name}></HousePill>
-          </div>
+            <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              {wizard.name}
+            </span>
+            <HousePill house={wizard.house.name} />
+          </button>
         ))}
       </div>
       {currentWizard && (
@@ -40,6 +62,16 @@ export default () => {
           <div>
             <SpellCastList wizard={currentWizard} />
           </div>
+        </div>
+      )}
+      {!currentWizard && (
+        <div className="rounded-xl border border-dashed border-slate-300 px-6 py-12 text-center dark:border-slate-700">
+          <p className="font-serif text-xl text-slate-700 dark:text-slate-300">
+            A little magic awaits
+          </p>
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+            Select a wizard above to explore their spells.
+          </p>
         </div>
       )}
     </div>

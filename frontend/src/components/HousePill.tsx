@@ -1,6 +1,20 @@
+const houseStyles: Record<string, string> = {
+  gryffindor:
+    "bg-red-50 text-red-800 ring-red-600/15 dark:bg-red-400/10 dark:text-red-300 dark:ring-red-400/20",
+  slytherin:
+    "bg-emerald-50 text-emerald-800 ring-emerald-600/15 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20",
+  ravenclaw:
+    "bg-blue-50 text-blue-800 ring-blue-600/15 dark:bg-blue-400/10 dark:text-blue-300 dark:ring-blue-400/20",
+  hufflepuff:
+    "bg-amber-50 text-amber-800 ring-amber-600/15 dark:bg-amber-400/10 dark:text-amber-300 dark:ring-amber-400/20",
+}
+
 export const HousePill = ({ house }: { house: string }) => (
   <span
-    className={`py-1 px-3 rounded-md text-xs italic font-light bg-${house.toLowerCase()} text-white`}
+    className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-medium ring-1 ring-inset ${
+      houseStyles[house.toLowerCase()] ??
+      "bg-slate-100 text-slate-600 ring-slate-500/15 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-500/20"
+    }`}
   >
     {house}
   </span>
