@@ -9,9 +9,9 @@ const houseStyles: Record<string, string> = {
     "bg-amber-50 text-amber-800 ring-amber-600/15 dark:bg-amber-400/10 dark:text-amber-300 dark:ring-amber-400/20",
 }
 
-export const HousePill = ({ house }: { house: string }) => (
+export const HousePill = ({ house, className }: { house: string; className?: string }) => (
   <span
-    className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-medium ring-1 ring-inset ${
+    className={`inline-flex font-medium ring-1 ring-inset ${className ?? "rounded-full px-2.5 py-1 text-[11px]"} ${
       houseStyles[house.toLowerCase()] ??
       "bg-slate-100 text-slate-600 ring-slate-500/15 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-500/20"
     }`}

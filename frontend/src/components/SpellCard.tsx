@@ -52,7 +52,7 @@ export const SpellCard = ({ cast }: SpellProps) => {
   )
 
   return (
-    <article className="spell-card">
+    <article className="flex min-h-0 min-w-0 flex-col rounded-lg border border-divider bg-surface p-4">
       <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
         <h3 className="min-w-0 break-words font-serif text-lg leading-snug text-slate-900 dark:text-slate-100">
           {cast.spell.name}
@@ -68,14 +68,14 @@ export const SpellCard = ({ cast }: SpellProps) => {
           </span>
         )}
       </div>
-      <div className="spell-books flex flex-wrap gap-1.5 mb-2 text-slate-500 dark:text-slate-400">
+      <div className="mb-2 flex flex-wrap gap-1.5 text-slate-500 dark:text-slate-400">
         {bookCasts.map(([key, { book, count }]) => (
           <div
             key={key}
-            className="flex items-center gap-1 rounded-lg bg-slate-50 pr-2 transition-colors hover:text-amber-700 focus-within:text-amber-700 dark:bg-slate-800/60 dark:hover:text-amber-300 dark:focus-within:text-amber-300"
+            className="flex items-center gap-0.5 rounded-[5px] bg-slate-50 pr-[5px] transition-colors hover:text-amber-700 focus-within:text-amber-700 dark:bg-slate-800/60 dark:hover:text-amber-300 dark:focus-within:text-amber-300"
           >
-            <BookIcon onSetCurrentBook={setCurrentBook} book={book} />
-            <span className="text-xs font-medium tabular-nums">×{count}</span>
+            <BookIcon onSetCurrentBook={setCurrentBook} book={book} compact />
+            <span className="text-[10px] font-medium tabular-nums">×{count}</span>
           </div>
         ))}
       </div>

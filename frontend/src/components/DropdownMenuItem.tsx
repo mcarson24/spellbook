@@ -6,8 +6,10 @@ export const DropdownMenuItem = ({
   handleSetOrderBy,
 }: DropdownMenuProps) => (
   <button
+    type="button"
     onClick={() => handleSetOrderBy(String(children).toLowerCase())}
-    className={`inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading hover:cursor-pointer rounded-base ${orderBy === String(children).toLowerCase() ? "text-white" : ""}`}
+    aria-pressed={orderBy === String(children).toLowerCase()}
+    className="inline-flex w-full items-center rounded-md p-2 text-left text-ink transition-colors hover:bg-selected aria-pressed:bg-selected aria-pressed:font-semibold aria-pressed:text-accent"
   >
     {children}
   </button>

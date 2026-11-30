@@ -29,15 +29,12 @@ export const OrderByDropdown = ({
   return (
     <div
       ref={orderByMenuRef}
-      className="relative flex justify-between items-center mb-2 text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400"
+      className="relative mb-2 flex items-center justify-between text-xs font-semibold tracking-widest text-muted uppercase"
     >
       <p className="inline-flex items-center">Choose a wizard</p>
       <button
-        id="dropdownDelayButton"
-        data-dropdown-toggle="dropdownDelay"
-        data-dropdown-delay="500"
-        data-dropdown-trigger="hover"
-        className="inline-flex items-center justify-center rounded-base px-4 py-2.5 uppercase hover:cursor-pointer"
+        aria-expanded={showOrderByMenu}
+        className="inline-flex items-center justify-center rounded-md px-4 py-2.5 uppercase transition-colors hover:bg-selected hover:text-ink"
         type="button"
         onClick={() => setShowOrderByMenu(!showOrderByMenu)}
       >

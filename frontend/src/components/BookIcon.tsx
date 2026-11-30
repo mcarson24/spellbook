@@ -16,14 +16,17 @@ const book_icons: Record<number, JSX.Element> = {
 type BookIconProps = {
   book: Book
   onSetCurrentBook: (book: Book | null) => void
+  compact?: boolean
 }
 
-export const BookIcon = ({ book, onSetCurrentBook }: BookIconProps) => (
+export const BookIcon = ({ book, onSetCurrentBook, compact = false }: BookIconProps) => (
   <button
     type="button"
     title={book.title}
     aria-label={book.title}
-    className="inline-flex cursor-pointer rounded-lg p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+    className={`inline-flex cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 ${
+      compact ? "rounded p-1 [&_svg]:size-4" : "rounded-lg p-2"
+    }`}
     onMouseEnter={() => onSetCurrentBook(book)}
     onMouseLeave={() => onSetCurrentBook(null)}
     onFocus={() => onSetCurrentBook(book)}

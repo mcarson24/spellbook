@@ -25,20 +25,22 @@ function App() {
       return
     }
     const current = titleNameElement.querySelector(
-      ".title-name-text:not(.is-outgoing)",
+      "[data-title-text]:not([data-outgoing])",
     )
     if (!current || current.textContent === name) {
       return
     }
     const incoming = document.createElement("span")
-    incoming.className = "title-name-text is-entering"
+    incoming.className = "col-start-1 row-start-1 transition-[opacity,transform] duration-300 data-entering:translate-y-2 data-entering:opacity-0 data-leaving:-translate-y-2 data-leaving:opacity-0"
+    incoming.dataset.titleText = ""
+    incoming.dataset.entering = ""
     incoming.textContent = name
-    current.classList.add("is-outgoing")
+    current.setAttribute("data-outgoing", "")
     titleNameElement.appendChild(incoming)
     // Force a reflow so the transitions run from the starting state.
     void incoming.offsetWidth
-    incoming.classList.remove("is-entering")
-    current.classList.add("is-leaving")
+    delete incoming.dataset.entering
+    current.setAttribute("data-leaving", "")
     current.addEventListener("transitionend", () => current.remove(), {
       once: true,
     })
@@ -50,12 +52,12 @@ function App() {
       resultRef.current.innerText = message
     }
     if (toastRef.current) {
-      toastRef.current.classList.add("is-visible")
+      toastRef.current.dataset.visible = "true"
     }
     clearTimeout(toastTimer.current)
     toastTimer.current = setTimeout(() => {
       if (toastRef.current) {
-        toastRef.current.classList.remove("is-visible")
+        delete toastRef.current.dataset.visible
       }
     }, 4000)
   }
@@ -80,38 +82,38 @@ function App() {
 
   return (
     <>
-      <main className="container">
-        <header className="brand">
+      <main className="mx-auto flex max-w-3xl flex-col items-center px-6 py-12 text-center">
+        <header className="mb-10 flex items-center justify-center gap-4">
           <a
-            className="brand-mark"
+            className="inline-flex rounded-xl border border-divider bg-surface p-3 transition-colors hover:bg-selected"
             data-wml-openURL="https://v3.wails.io"
             aria-label="Wails website"
           >
-            <img src="/wails.png" className="brand-logo" alt="Wails logo" />
+            <img src="/wails.png" className="size-16 object-contain" alt="Wails logo" />
           </a>
           <a
-            className="brand-badge"
+            className="inline-flex rounded-xl border border-divider bg-surface p-3 transition-colors hover:bg-selected"
             data-wml-openURL="https://reactjs.org"
             aria-label="React"
           >
-            <img src="/react.svg" alt="React logo" />
+            <img src="/react.svg" className="size-16 object-contain" alt="React logo" />
           </a>
         </header>
 
-        <h1 className="title">
-          <span className="title-accent">Wails +</span>{" "}
-          <span className="title-name" ref={titleNameRef}>
-            <span className="title-name-text">React</span>
+        <h1 className="text-4xl font-semibold tracking-tight text-ink">
+          <span className="text-accent">Wails +</span>{" "}
+          <span className="inline-grid" ref={titleNameRef}>
+            <span data-title-text="" className="col-start-1 row-start-1 transition-[opacity,transform] duration-300 data-entering:translate-y-2 data-entering:opacity-0 data-leaving:-translate-y-2 data-leaving:opacity-0">React</span>
           </span>
         </h1>
-        <p className="subtitle">
+        <p className="mt-4 text-sm text-muted">
           Build beautiful cross-platform apps with Go and React.
         </p>
 
-        <div className="greet">
-          <div className="input-box">
+        <div className="mt-8 w-full max-w-md">
+          <div className="flex items-center gap-3 rounded-lg border border-divider bg-surface p-2">
             <svg
-              className="input-icon"
+              className="ml-2 size-5 shrink-0 text-muted"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -125,16 +127,17 @@ function App() {
             </svg>
             <input
               aria-label="input"
-              className="input"
+              className="min-w-0 flex-1 rounded bg-transparent px-1 py-2 text-sm text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               value={name}
               onChange={(e) => setName(e.target.value)}
               type="text"
               placeholder="Your name"
               autoComplete="off"
             />
-            <button aria-label="greet-btn" className="btn" onClick={doGreet}>
+            <button type="button" aria-label="greet-btn" className="inline-flex items-center gap-2 rounded-md bg-selected px-4 py-2 text-sm font-semibold text-ink transition-colors hover:text-accent" onClick={doGreet}>
               Greet
               <svg
+                className="size-4"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -151,13 +154,14 @@ function App() {
         </div>
       </main>
 
-      <hr className="footer-divider" />
-      <footer className="footer">
-        <span className="footer-version">
+      <hr className="mx-auto max-w-3xl border-divider" />
+      <footer className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-6 py-5 text-xs text-muted">
+        <span className="font-mono">
           <span>{wailsVersion}</span>
         </span>
-        <span className="footer-time">
+        <span className="inline-flex items-center gap-2">
           <svg
+            className="size-4"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -172,12 +176,13 @@ function App() {
           <span>{time}</span>
         </span>
         <a
-          className="footer-docs"
+          className="inline-flex items-center gap-1.5 hover:text-accent"
           data-wml-openURL="https://v3.wails.io"
           aria-label="Wails documentation"
         >
           Docs
           <svg
+            className="size-4"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -192,9 +197,9 @@ function App() {
         </a>
       </footer>
 
-      <div className="toast" ref={toastRef} role="status" aria-live="polite">
-        <span className="toast-label">From Go</span>
-        <span aria-label="result" className="toast-msg" ref={resultRef}></span>
+      <div className="pointer-events-none fixed right-6 bottom-6 left-6 mx-auto flex max-w-md translate-y-2 flex-col gap-1 rounded-lg border border-divider bg-surface p-4 opacity-0 shadow-lg transition-[opacity,transform] duration-200 data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100" ref={toastRef} role="status" aria-live="polite">
+        <span className="text-[10px] font-semibold tracking-wider text-accent uppercase">From Go</span>
+        <span aria-label="result" className="text-sm text-ink" ref={resultRef}></span>
       </div>
     </>
   )

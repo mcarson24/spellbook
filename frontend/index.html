@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="dark h-full min-h-full overflow-hidden bg-slate-50 font-sans text-slate-800 antialiased scheme-light selection:bg-amber-200 selection:text-slate-950 dark:bg-slate-950 dark:text-slate-200 dark:scheme-dark dark:selection:bg-amber-300/30 dark:selection:text-amber-100 max-[760px]:h-auto max-[760px]:overflow-auto">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/wails.png" />
@@ -7,11 +7,10 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <!-- <link rel="stylesheet" href="/style.css" /> -->
     <title>The Standard Book of Spells</title>
   </head>
-  <body>
-    <div id="root"></div>
+  <body class="m-0 h-full min-w-80 overflow-hidden [&_:where(button,select)]:[-webkit-app-region:no-drag] [&_:where(button,select)]:[--wails-draggable:no-drag] [&_:where(button:not(:disabled),select)]:cursor-pointer [&_:where(button:focus-visible,select:focus-visible)]:outline-2 [&_:where(button:focus-visible,select:focus-visible)]:outline-offset-2 [&_:where(button:focus-visible,select:focus-visible)]:outline-accent max-[760px]:h-auto max-[760px]:min-h-full max-[760px]:overflow-auto">
+    <div id="root" class="h-full overflow-hidden max-[760px]:h-auto max-[760px]:min-h-full max-[760px]:overflow-auto"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { type CSSProperties, useEffect, useRef, useState } from "react"
 import { type Wizard } from "../../bindings/changeme"
 import { HousePill } from "./HousePill"
 import { SpellCard } from "./SpellCard"
@@ -57,61 +57,68 @@ export const SpellCastList = ({ wizard }: { wizard: Wizard }) => {
   const visibleCasts = casts.slice(firstCast, firstCast + pageSize)
 
   return (
-    <section className="spell-workspace">
-      <div className="workspace-titlebar">
-        Library <LuChevronRight size={13} /> <span>{wizard.name}</span>
+    <section className="flex h-full min-h-0 min-w-0 flex-col max-[760px]:h-auto max-[760px]:min-h-[500px]">
+      <div className="flex h-12 shrink-0 items-center gap-2.5 border-b border-divider px-7 text-[11px] text-muted [-webkit-app-region:drag] [--wails-draggable:drag] short-window:h-10 max-[760px]:px-5">
+        Library <LuChevronRight size={13} /> <span className="truncate">{wizard.name}</span>
       </div>
-      <header className="workspace-header">
+      <header className="flex items-center justify-between gap-5 px-7 pt-[25px] pb-[22px] short-window:py-2.5 max-[760px]:flex-wrap max-[760px]:p-5">
         <div>
-          <p className="eyebrow">Wizard profile</p>
-          <div className="profile-heading">
-            <h2>{wizard.name}</h2>
-            <HousePill house={wizard.house.name} />
+          <p className="text-[10px] font-semibold tracking-[0.13em] text-muted uppercase">Wizard profile</p>
+          <div className="mt-[5px] flex flex-wrap items-center gap-3">
+            <h2 className="text-[clamp(20px,2vw,27px)] font-semibold tracking-[-0.8px] [overflow-wrap:anywhere] short-window:text-xl">{wizard.name}</h2>
+            <HousePill house={wizard.house.name} className="rounded-full px-2.5 py-1 text-[11px] narrow-desktop:hidden" />
           </div>
         </div>
-        <div className="profile-stats">
-          <div><strong>{casts.length}</strong><span>Unique spells</span></div>
-          <div><strong>{totalSpellsCount}</strong><span>Total casts</span></div>
+        <div className="flex shrink-0 gap-6 narrow-desktop:gap-3.5">
+          <div className="flex flex-col gap-[3px]">
+            <strong className="text-[21px] font-medium tabular-nums">{casts.length}</strong>
+            <span className="text-[10px] text-muted">Unique spells</span>
+          </div>
+          <div className="flex flex-col gap-[3px]">
+            <strong className="text-[21px] font-medium tabular-nums">{totalSpellsCount}</strong>
+            <span className="text-[10px] text-muted">Total casts</span>
+          </div>
         </div>
       </header>
-      <div className="view-toolbar">
-        <div className="view-switch" role="group" aria-label="Spell view">
+      <div className="flex items-center justify-between gap-3 px-7 pb-[17px] short-window:pb-2.5 max-[760px]:px-5 max-[760px]:pb-4">
+        <div className="flex gap-[3px] rounded-[7px] border border-divider bg-sidebar p-[3px]" role="group" aria-label="Spell view">
           {views.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
               aria-pressed={view === id}
               onClick={() => setView(id)}
+              className="flex items-center gap-[7px] rounded border border-transparent px-[13px] py-[5px] text-[11px] text-muted aria-pressed:border-divider aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_#00000008]"
             >
               <Icon size={14} /> {label}
             </button>
           ))}
         </div>
-        <span className="view-caption">{view === "spells" ? "Spell collection" : "Casting frequency"}</span>
+        <span className="text-[11px] text-muted max-[760px]:hidden">{view === "spells" ? "Spell collection" : "Casting frequency"}</span>
       </div>
-      <div className="workspace-content" ref={contentRef}>
+      <div className="relative mx-7 mb-[18px] min-h-0 flex-1 short-window:overflow-y-auto max-[760px]:mx-5 max-[760px]:mb-5 max-[760px]:h-[520px] max-[760px]:flex-none" ref={contentRef}>
         {!casts.length ? (
-          <div className="workspace-empty">
-            <h3>No spells recorded</h3>
-            <p>No spells cast by {wizard.name} appear in the archive yet.</p>
+          <div className="flex h-full min-h-0 flex-1 flex-col items-center justify-center p-6 text-center max-[760px]:min-h-[300px]">
+            <h3 className="mt-[9px] mb-[11px] font-[Georgia,serif] text-[27px]">No spells recorded</h3>
+            <p className="text-xs leading-[1.8] text-muted">No spells cast by {wizard.name} appear in the archive yet.</p>
           </div>
         ) : view === "spells" ? (
           <div
-            className="spell-grid"
+            className="grid h-full grid-cols-[repeat(var(--spell-columns),minmax(0,1fr))] grid-rows-[repeat(var(--spell-rows),minmax(0,1fr))] gap-3.5 short-window:min-h-[220px]"
             style={{
-              gridTemplateColumns: `repeat(${grid.columns}, minmax(0, 1fr))`,
-              gridTemplateRows: `repeat(${grid.rows}, minmax(0, 1fr))`,
-            }}
+              "--spell-columns": grid.columns,
+              "--spell-rows": grid.rows,
+            } as CSSProperties}
           >
             {visibleCasts.map((cast) => <SpellCard key={cast.id} cast={cast} />)}
           </div>
         ) : (
-          <div className="chart-panel">
-            <div className="chart-heading">
-              <h3>Casting frequency</h3>
-              <span>Occurrences by spell</span>
+          <div className="flex h-full flex-col rounded-lg border border-divider bg-surface p-5 short-window:min-h-[220px]">
+            <div className="flex flex-wrap justify-between gap-2 pb-5">
+              <h3 className="text-[13px] font-semibold">Casting frequency</h3>
+              <span className="text-[11px] text-muted">Occurrences by spell</span>
             </div>
-            <div className="spell-chart">
+            <div className="relative min-h-0 min-w-0 flex-1">
               <Bar
                 aria-label={`Spell casting frequency for ${wizard.name}`}
                 role="img"
@@ -160,19 +167,19 @@ export const SpellCastList = ({ wizard }: { wizard: Wizard }) => {
           </div>
         )}
       </div>
-      <footer className="workspace-footer">
+      <footer className="flex h-11 shrink-0 items-center justify-between gap-3 border-t border-divider px-7 text-[10px] text-muted max-[760px]:px-5">
         <span role="status">
           {view === "spells" && casts.length
             ? `${firstCast + 1}–${Math.min(firstCast + pageSize, casts.length)} of ${casts.length} spells`
             : `${totalSpellsCount} casts recorded`}
         </span>
         {view === "spells" && pageCount > 1 ? (
-          <div className="pagination">
-            <button type="button" aria-label="Previous spell page" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>
+          <div className="flex items-center gap-3 tabular-nums">
+            <button className="grid size-[25px] place-items-center rounded border border-divider bg-surface text-ink enabled:hover:bg-selected disabled:opacity-35" type="button" aria-label="Previous spell page" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>
               <LuChevronLeft size={15} />
             </button>
             <span>{currentPage + 1} / {pageCount}</span>
-            <button type="button" aria-label="Next spell page" disabled={currentPage === pageCount - 1} onClick={() => setPage(currentPage + 1)}>
+            <button className="grid size-[25px] place-items-center rounded border border-divider bg-surface text-ink enabled:hover:bg-selected disabled:opacity-35" type="button" aria-label="Next spell page" disabled={currentPage === pageCount - 1} onClick={() => setPage(currentPage + 1)}>
               <LuChevronRight size={15} />
             </button>
           </div>
