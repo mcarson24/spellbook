@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { OrderByDropdown } from "./components/OrderByDropdown"
 import { HousePill } from "./components/HousePill"
+// import { LightningBoltIcon } from "./components/LightningBoltIcon"
 import { SpellCastList } from "./components/SpellCastList"
 import { type Wizard, SpellsService } from "../bindings/changeme"
 
@@ -24,7 +25,10 @@ export default () => {
     void componentDidMount()
   }, [])
 
-  const orderByCallbacks = {
+  const orderByCallbacks: {
+    house: (a: Wizard, b: Wizard) => number
+    wizard: (a: Wizard, b: Wizard) => number
+  } = {
     house: (a, b) => a.house.name.localeCompare(b.house.name),
     wizard: (a, b) => a.name.localeCompare(b.name),
   }
@@ -36,7 +40,9 @@ export default () => {
           The Standard Book of Spells
         </p>
         <h1 className="font-serif text-4xl font-semibold tracking-tight text-slate-950 dark:text-slate-50 sm:text-5xl">
-          Magic<span className="text-amber-600 dark:text-amber-400">.</span>
+          Magic
+          {/* <LightningBoltIcon /> */}
+          <span className="text-amber-600 dark:text-amber-400">.</span>
         </h1>
         <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
           Explore the magic, one wizard at a time.
