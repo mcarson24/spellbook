@@ -23,6 +23,8 @@ const categoryStyles: Record<string, string> = {
   curse:
     "bg-emerald-50 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300",
   hex: "bg-sky-50 text-sky-700 dark:bg-sky-400/10 dark:text-sky-300",
+  transfiguration:
+    "bg-purple-50 text-purple-700 dark:bg-purple-400/10 dark:text-purple-300",
 }
 
 export const SpellCard = ({ cast }: SpellProps) => {
@@ -75,7 +77,9 @@ export const SpellCard = ({ cast }: SpellProps) => {
             className="flex items-center gap-0.5 rounded-[5px] bg-slate-50 pr-[5px] transition-colors hover:text-amber-700 focus-within:text-amber-700 dark:bg-slate-800/60 dark:hover:text-amber-300 dark:focus-within:text-amber-300"
           >
             <BookIcon onSetCurrentBook={setCurrentBook} book={book} compact />
-            <span className="text-[10px] font-medium tabular-nums">×{count}</span>
+            <span className="text-[10px] font-medium tabular-nums">
+              ×{count}
+            </span>
           </div>
         ))}
       </div>
