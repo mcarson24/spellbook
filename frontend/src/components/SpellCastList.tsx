@@ -1,146 +1,183 @@
+import { useEffect, useRef, useState } from "react"
 import { type Wizard } from "../../bindings/changeme"
+import { HousePill } from "./HousePill"
 import { SpellCard } from "./SpellCard"
+import { LuChartNoAxesColumn, LuChevronLeft, LuChevronRight, LuGrid2X2 } from "react-icons/lu"
 import { Bar } from "react-chartjs-2"
 import {
   Chart as ChartJS,
   CategoryScale,
   LinearScale,
-  PointElement,
   BarElement,
-  Filler,
   Tooltip,
   Legend,
 } from "chart.js"
 
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  BarElement,
-  Filler,
-  Tooltip,
-  Legend,
-)
+ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend)
 
-type SpellCastListProps = {
-  wizard: Wizard
+const views = [
+  { id: "spells", label: "Spells", icon: LuGrid2X2 },
+  { id: "chart", label: "Chart", icon: LuChartNoAxesColumn },
+] as const
+
+const spellTypeColors: Record<string, string> = {
+  curse: "#10B981",
+  charm: "#F59E0B",
+  hex: "#0EA5E9",
 }
 
-export const SpellCastList = ({ wizard }: SpellCastListProps) => {
-  const totalSpellsCount = (wizard.casts ?? []).reduce(
-    (sum, cast) => sum + (cast.occurences?.length ?? 0),
-    0,
+export const SpellCastList = ({ wizard }: { wizard: Wizard }) => {
+  const [view, setView] = useState<typeof views[number]["id"]>("spells")
+  const [page, setPage] = useState(0)
+  const [grid, setGrid] = useState({ columns: 1, rows: 1 })
+  const contentRef = useRef<HTMLDivElement>(null)
+  const casts = wizard.casts ?? []
+  const totalSpellsCount = casts.reduce(
+    (sum, cast) => sum + (cast.occurences?.length ?? 0), 0,
   )
 
-  const spellTypeColors: Record<string, string> = {
-    curse: "#10B981",
-    charm: "#F59E0B",
-    hex: "#0EA5E9",
-  }
+  useEffect(() => {
+    const element = contentRef.current
+    if (!element) return
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect
+      const columns = Math.max(1, Math.floor((width + 14) / 254))
+      const rows = Math.max(1, Math.floor((height + 14) / 234))
+      setGrid((current) => current.columns === columns && current.rows === rows
+        ? current : { columns, rows })
+    })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+
+  const pageSize = grid.columns * grid.rows
+  const pageCount = Math.max(1, Math.ceil(casts.length / pageSize))
+  const currentPage = Math.min(page, pageCount - 1)
+  const firstCast = currentPage * pageSize
+  const visibleCasts = casts.slice(firstCast, firstCast + pageSize)
 
   return (
-    <div>
-      {wizard.casts?.length ? (
-        <div className="flex flex-col">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-serif text-2xl text-slate-900 dark:text-slate-100">
-              Spells cast by {wizard.name}
-            </h2>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              {wizard.casts.length}
-              {" unique "}
-              {wizard.casts.length === 1 ? "spell cast" : "spells cast"}
-              {totalSpellsCount && (
-                <span className="text-xs text-slate-500 dark:text-slate-400">
-                  {" "}
-                  {totalSpellsCount} {totalSpellsCount == 1 ? "time" : "times"}
-                </span>
-              )}
-            </span>
-          </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {wizard.casts?.map((cast) => (
-              <SpellCard key={cast.id} cast={cast} />
-            ))}
+    <section className="spell-workspace">
+      <div className="workspace-titlebar">
+        Library <LuChevronRight size={13} /> <span>{wizard.name}</span>
+      </div>
+      <header className="workspace-header">
+        <div>
+          <p className="eyebrow">Wizard profile</p>
+          <div className="profile-heading">
+            <h2>{wizard.name}</h2>
+            <HousePill house={wizard.house.name} />
           </div>
         </div>
-      ) : (
-        <p className="rounded-xl border border-dashed border-slate-300 px-6 py-12 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-          No spells cast by {wizard.name}
-        </p>
-      )}
-      {wizard.casts?.length ? (
-        <div className="mt-8 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
-          <h3 className="mb-4 font-serif text-xl text-slate-900 dark:text-slate-100">
-            {totalSpellsCount} spells casts
-          </h3>
-          <div className="relative h-64">
-            <Bar
-              datasetIdKey="id"
-              data={{
-                labels: wizard.casts.map((cast) => String(cast.spell.name)),
-                datasets: [
-                  {
+        <div className="profile-stats">
+          <div><strong>{casts.length}</strong><span>Unique spells</span></div>
+          <div><strong>{totalSpellsCount}</strong><span>Total casts</span></div>
+        </div>
+      </header>
+      <div className="view-toolbar">
+        <div className="view-switch" role="group" aria-label="Spell view">
+          {views.map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={view === id}
+              onClick={() => setView(id)}
+            >
+              <Icon size={14} /> {label}
+            </button>
+          ))}
+        </div>
+        <span className="view-caption">{view === "spells" ? "Spell collection" : "Casting frequency"}</span>
+      </div>
+      <div className="workspace-content" ref={contentRef}>
+        {!casts.length ? (
+          <div className="workspace-empty">
+            <h3>No spells recorded</h3>
+            <p>No spells cast by {wizard.name} appear in the archive yet.</p>
+          </div>
+        ) : view === "spells" ? (
+          <div
+            className="spell-grid"
+            style={{
+              gridTemplateColumns: `repeat(${grid.columns}, minmax(0, 1fr))`,
+              gridTemplateRows: `repeat(${grid.rows}, minmax(0, 1fr))`,
+            }}
+          >
+            {visibleCasts.map((cast) => <SpellCard key={cast.id} cast={cast} />)}
+          </div>
+        ) : (
+          <div className="chart-panel">
+            <div className="chart-heading">
+              <h3>Casting frequency</h3>
+              <span>Occurrences by spell</span>
+            </div>
+            <div className="spell-chart">
+              <Bar
+                aria-label={`Spell casting frequency for ${wizard.name}`}
+                role="img"
+                data={{
+                  labels: casts.map((cast) => cast.spell.name),
+                  datasets: [{
                     label: "Cast occurrences",
-                    data: wizard.casts.map(
-                      (cast) => cast.occurences?.length ?? 0,
-                    ),
-                    backgroundColor: (context) => {
-                      const spellType = String(
-                        wizard.casts?.[context.dataIndex]?.spell.category
-                          ?.name ?? "",
-                      ).toLowerCase()
-
-                      if (spellTypeColors[spellType]) {
-                        return spellTypeColors[spellType]
-                      }
-
-                      const label = String(
-                        context.chart.data.labels?.[context.dataIndex] ?? "",
-                      )
-
-                      const colorIndex =
-                        [...label].reduce(
-                          (hash, character) => hash + character.charCodeAt(0),
-                          0,
-                        ) % Object.keys(spellTypeColors).length
-                      return Object.values(spellTypeColors)[colorIndex]
+                    data: casts.map((cast) => cast.occurences?.length ?? 0),
+                    backgroundColor: casts.map((cast) =>
+                      spellTypeColors[cast.spell.category?.name.toLowerCase() ?? ""] ?? "#94A3B8"),
+                    borderRadius: 4,
+                    maxBarThickness: 48,
+                  }],
+                }}
+                options={{
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  scales: {
+                    x: {
+                      grid: { display: false },
+                      ticks: { color: "#94A3B8", autoSkip: true, maxRotation: 45 },
+                    },
+                    y: {
+                      beginAtZero: true,
+                      grid: { color: "rgba(148, 163, 184, 0.12)" },
+                      border: { display: false },
+                      ticks: { precision: 0, color: "#94A3B8" },
                     },
                   },
-                ],
-              }}
-              options={{
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                  y: {
-                    beginAtZero: true,
-                    ticks: { precision: 0 },
-                  },
-                },
-                plugins: {
-                  legend: { display: false },
-                  tooltip: {
-                    callbacks: {
-                      title: (items) => String(items[0]?.label ?? ""),
-                      label: (context) => {
-                        const count = Number(context.parsed.y)
-                        const percentage = (
-                          (count / totalSpellsCount) *
-                          100
-                        ).toFixed(2)
-                        return String(
-                          percentage + `% of ${totalSpellsCount} spells cast`,
-                        )
+                  plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                      callbacks: {
+                        label: (context) => {
+                          const count = Number(context.parsed.y)
+                          const percentage = totalSpellsCount
+                            ? ((count / totalSpellsCount) * 100).toFixed(1) : "0"
+                          return `${count} casts · ${percentage}% of total`
+                        },
                       },
                     },
                   },
-                },
-              }}
-            />
+                }}
+              />
+            </div>
           </div>
-        </div>
-      ) : null}
-    </div>
+        )}
+      </div>
+      <footer className="workspace-footer">
+        <span role="status">
+          {view === "spells" && casts.length
+            ? `${firstCast + 1}–${Math.min(firstCast + pageSize, casts.length)} of ${casts.length} spells`
+            : `${totalSpellsCount} casts recorded`}
+        </span>
+        {view === "spells" && pageCount > 1 ? (
+          <div className="pagination">
+            <button type="button" aria-label="Previous spell page" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>
+              <LuChevronLeft size={15} />
+            </button>
+            <span>{currentPage + 1} / {pageCount}</span>
+            <button type="button" aria-label="Next spell page" disabled={currentPage === pageCount - 1} onClick={() => setPage(currentPage + 1)}>
+              <LuChevronRight size={15} />
+            </button>
+          </div>
+        ) : <span>The wizarding archive</span>}
+      </footer>
+    </section>
   )
 }

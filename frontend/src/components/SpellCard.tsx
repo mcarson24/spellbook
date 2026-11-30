@@ -52,11 +52,11 @@ export const SpellCard = ({ cast }: SpellProps) => {
   )
 
   return (
-    <div className="flex min-h-52 flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none dark:hover:border-slate-700">
-      <div className="mb-2 flex items-start justify-between gap-3">
-        <p className="font-serif text-xl leading-snug text-slate-900 dark:text-slate-100">
+    <article className="spell-card">
+      <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+        <h3 className="min-w-0 break-words font-serif text-lg leading-snug text-slate-900 dark:text-slate-100">
           {cast.spell.name}
-        </p>
+        </h3>
         {cast.spell.category && (
           <span
             className={`shrink-0 rounded-md px-2 py-1 text-[10px] font-semibold uppercase tracking-wider ${
@@ -68,7 +68,7 @@ export const SpellCard = ({ cast }: SpellProps) => {
           </span>
         )}
       </div>
-      <div className="flex flex-wrap gap-2 mb-2 text-slate-500 dark:text-slate-400">
+      <div className="spell-books flex flex-wrap gap-1.5 mb-2 text-slate-500 dark:text-slate-400">
         {bookCasts.map(([key, { book, count }]) => (
           <div
             key={key}
@@ -79,11 +79,11 @@ export const SpellCard = ({ cast }: SpellProps) => {
           </div>
         ))}
       </div>
-      <div className="mt-auto border-t border-slate-100 pt-3 text-xs leading-relaxed text-slate-500 dark:border-slate-800 dark:text-slate-400">
-        <p className="mt-3 min-h-8">
+      <div className="mt-auto border-t border-slate-100 pt-2 text-xs leading-relaxed text-slate-500 dark:border-slate-800 dark:text-slate-400">
+        <p className="min-h-8">
           {currentBook?.title ?? "Explore the books where this spell appears."}
         </p>
       </div>
-    </div>
+    </article>
   )
 }

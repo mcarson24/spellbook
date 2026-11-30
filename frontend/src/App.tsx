@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react"
-import { OrderByDropdown } from "./components/OrderByDropdown"
 import { HousePill } from "./components/HousePill"
-// import { LightningBoltIcon } from "./components/LightningBoltIcon"
+import { LuBookOpen, LuChevronRight, LuSparkles } from "react-icons/lu"
 import { SpellCastList } from "./components/SpellCastList"
 import { type Wizard, SpellsService } from "../bindings/changeme"
 
@@ -11,82 +10,99 @@ export default () => {
   // TODO: Add more sort by options (number of unique spells cast and total number of casts)
   const [wizards, setWizards] = useState<Wizard[]>([])
   const [currentWizard, setCurrentWizard] = useState<Wizard | null>(null)
-  const [orderBy, setOrderBy] = useState<string>("wizard")
+  const [orderBy, setOrderBy] = useState<"wizard" | "house">("wizard")
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
 
   useEffect(() => {
+    let active = true
     const componentDidMount = async () => {
-      const fetchWizards: Wizard[] | null = await SpellsService.GetWizards()
-      console.log(fetchWizards)
-      if (fetchWizards !== null) {
-        setWizards(fetchWizards)
+      try {
+        const fetchedWizards = await SpellsService.GetWizards()
+        if (active) setWizards(fetchedWizards ?? [])
+      } catch {
+        if (active) setLoadError(true)
+      } finally {
+        if (active) setLoading(false)
       }
     }
 
     void componentDidMount()
+    return () => {
+      active = false
+    }
   }, [])
 
   const orderByCallbacks: {
     house: (a: Wizard, b: Wizard) => number
     wizard: (a: Wizard, b: Wizard) => number
   } = {
-    house: (a, b) => a.house.name.localeCompare(b.house.name),
+    house: (a, b) =>
+      a.house.name.localeCompare(b.house.name) || a.name.localeCompare(b.name),
     wizard: (a, b) => a.name.localeCompare(b.name),
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-12">
-      <header className="mb-8 border-b border-slate-200 pb-6 dark:border-slate-800">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.24em] text-amber-700 dark:text-amber-400">
-          The Standard Book of Spells
-        </p>
-        <h1 className="font-serif text-4xl font-semibold tracking-tight text-slate-950 dark:text-slate-50 sm:text-5xl">
-          Magic
-          {/* <LightningBoltIcon /> */}
-          <span className="text-amber-600 dark:text-amber-400">.</span>
-        </h1>
-        <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
-          Explore the magic, one wizard at a time.
-        </p>
-      </header>
-      <OrderByDropdown orderBy={orderBy} handleSetOrderBy={setOrderBy} />
-
-      <div className="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {wizards.sort(orderByCallbacks[orderBy]).map((wizard) => (
-          <button
-            type="button"
-            onClick={() => setCurrentWizard(wizard)}
-            key={wizard.id}
-            aria-pressed={currentWizard?.id === wizard.id}
-            className={`flex min-h-24 cursor-pointer flex-col items-start justify-between gap-3 rounded-xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 ${
-              currentWizard?.id === wizard.id
-                ? "border-amber-500 bg-amber-50 ring-1 ring-amber-500/20 dark:border-amber-400/60 dark:bg-amber-400/10 dark:ring-amber-400/10"
-                : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-600 dark:hover:bg-slate-800"
-            }`}
-          >
-            <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-              {wizard.name}
-            </span>
-            <HousePill house={wizard.house.name} />
-          </button>
-        ))}
-      </div>
-      {currentWizard && (
-        <div>
+    <div className="app-shell">
+      <aside className="wizard-sidebar" aria-label="Wizard library">
+        <header className="sidebar-brand">
+          <span className="brand-icon"><LuBookOpen size={19} /></span>
           <div>
-            <SpellCastList wizard={currentWizard} />
+            <h1>Spell Book<span>.</span></h1>
+            <p>The wizarding archive</p>
           </div>
+        </header>
+        <div className="sidebar-toolbar">
+          <h2>Wizards <span>{wizards.length}</span></h2>
+          <select
+            aria-label="Sort wizards"
+            value={orderBy}
+            onChange={(event) => setOrderBy(event.target.value as "wizard" | "house")}
+          >
+            <option value="wizard">Name</option>
+            <option value="house">House</option>
+          </select>
         </div>
-      )}
-      {!currentWizard && (
-        <div className="rounded-xl border border-dashed border-slate-300 px-6 py-12 text-center dark:border-slate-700">
-          <p className="font-serif text-xl text-slate-700 dark:text-slate-300">
-            A little magic awaits
-          </p>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-            Select a wizard above to explore their spells.
-          </p>
+        <div className="wizard-list">
+          {[...wizards].sort(orderByCallbacks[orderBy]).map((wizard) => (
+            <button
+              type="button"
+              onClick={() => setCurrentWizard(wizard)}
+              key={wizard.id}
+              aria-pressed={currentWizard?.id === wizard.id}
+              className="wizard-item"
+            >
+              <span className="wizard-initials" aria-hidden="true">
+                {wizard.name.split(" ").map((name) => name[0]).slice(0, 2).join("")}
+              </span>
+              <span className="wizard-details">
+                <span className="wizard-name">{wizard.name}</span>
+                <HousePill house={wizard.house.name} />
+              </span>
+              <LuChevronRight className="wizard-chevron" size={14} aria-hidden="true" />
+            </button>
+          ))}
+          {loading && <p className="sidebar-message" role="status">Loading wizards…</p>}
+          {loadError && <p className="sidebar-message" role="alert">Could not load the archive. Please reopen the app to try again.</p>}
+          {!loading && !loadError && !wizards.length && <p className="sidebar-message">No wizards in the archive yet.</p>}
         </div>
-      )}
+        <footer className="sidebar-footer"><LuSparkles size={13} /> The Standard Book of Spells</footer>
+      </aside>
+      <main className="workspace">
+        {currentWizard ? (
+          <SpellCastList key={currentWizard.id} wizard={currentWizard} />
+        ) : (
+          <>
+            <div className="workspace-titlebar">Library <LuChevronRight size={13} /> Overview</div>
+            <div className="workspace-empty">
+              <span className="empty-icon"><LuBookOpen size={32} strokeWidth={1.25} /></span>
+              <p className="eyebrow">Your spellbook</p>
+              <h2>A little magic awaits</h2>
+              <p>Select a wizard from the library to explore<br />their spells and casting history.</p>
+            </div>
+          </>
+        )}
+      </main>
     </div>
   )
 }
