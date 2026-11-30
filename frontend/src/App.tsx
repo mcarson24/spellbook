@@ -1,38 +1,17 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { HousePill } from "./components/HousePill"
 import { LuBookOpen, LuChevronRight, LuSparkles } from "react-icons/lu"
 import { SpellCastList } from "./components/SpellCastList"
-import { type Wizard, SpellsService } from "../bindings/changeme"
+import { type Wizard } from "../bindings/changeme"
+import { useWizards } from "./hooks/useWizards"
 
 import "./styles.css"
 
 export default () => {
   // TODO: Add more sort by options (number of unique spells cast and total number of casts)
-  const [wizards, setWizards] = useState<Wizard[]>([])
+  const { wizards, loading, loadError } = useWizards()
   const [currentWizard, setCurrentWizard] = useState<Wizard | null>(null)
   const [orderBy, setOrderBy] = useState<"wizard" | "house">("wizard")
-  const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState(false)
-
-  useEffect(() => {
-    let active = true
-    const componentDidMount = async () => {
-      try {
-        const fetchedWizards = await SpellsService.GetWizards()
-        if (active) setWizards(fetchedWizards ?? [])
-      } catch {
-        if (active) setLoadError(true)
-      } finally {
-        if (active) setLoading(false)
-      }
-    }
-
-    void componentDidMount()
-    return () => {
-      active = false
-    }
-  }, [])
-
   const orderByCallbacks: {
     house: (a: Wizard, b: Wizard) => number
     wizard: (a: Wizard, b: Wizard) => number
@@ -46,18 +25,26 @@ export default () => {
     <div className="app-shell">
       <aside className="wizard-sidebar" aria-label="Wizard library">
         <header className="sidebar-brand">
-          <span className="brand-icon"><LuBookOpen size={19} /></span>
+          <span className="brand-icon">
+            <LuBookOpen size={19} />
+          </span>
           <div>
-            <h1>Spell Book<span>.</span></h1>
+            <h1>
+              Spell Book<span>.</span>
+            </h1>
             <p>The wizarding archive</p>
           </div>
         </header>
         <div className="sidebar-toolbar">
-          <h2>Wizards <span>{wizards.length}</span></h2>
+          <h2>
+            Wizards <span>{wizards.length}</span>
+          </h2>
           <select
             aria-label="Sort wizards"
             value={orderBy}
-            onChange={(event) => setOrderBy(event.target.value as "wizard" | "house")}
+            onChange={(event) =>
+              setOrderBy(event.target.value as "wizard" | "house")
+            }
           >
             <option value="wizard">Name</option>
             <option value="house">House</option>
@@ -73,32 +60,60 @@ export default () => {
               className="wizard-item"
             >
               <span className="wizard-initials" aria-hidden="true">
-                {wizard.name.split(" ").map((name) => name[0]).slice(0, 2).join("")}
+                {wizard.name
+                  .split(" ")
+                  .map((name) => name[0])
+                  .slice(0, 2)
+                  .join("")}
               </span>
               <span className="wizard-details">
                 <span className="wizard-name">{wizard.name}</span>
                 <HousePill house={wizard.house.name} />
               </span>
-              <LuChevronRight className="wizard-chevron" size={14} aria-hidden="true" />
+              <LuChevronRight
+                className="wizard-chevron"
+                size={14}
+                aria-hidden="true"
+              />
             </button>
           ))}
-          {loading && <p className="sidebar-message" role="status">Loading wizards…</p>}
-          {loadError && <p className="sidebar-message" role="alert">Could not load the archive. Please reopen the app to try again.</p>}
-          {!loading && !loadError && !wizards.length && <p className="sidebar-message">No wizards in the archive yet.</p>}
+          {loading && (
+            <p className="sidebar-message" role="status">
+              Loading wizards…
+            </p>
+          )}
+          {loadError && (
+            <p className="sidebar-message" role="alert">
+              Could not load the archive. Please reopen the app to try again.
+            </p>
+          )}
+          {!loading && !loadError && !wizards.length && (
+            <p className="sidebar-message">No wizards in the archive yet.</p>
+          )}
         </div>
-        <footer className="sidebar-footer"><LuSparkles size={13} /> The Standard Book of Spells</footer>
+        <footer className="sidebar-footer">
+          <LuSparkles size={13} /> The Standard Book of Spells
+        </footer>
       </aside>
       <main className="workspace">
         {currentWizard ? (
           <SpellCastList key={currentWizard.id} wizard={currentWizard} />
         ) : (
           <>
-            <div className="workspace-titlebar">Library <LuChevronRight size={13} /> Overview</div>
+            <div className="workspace-titlebar">
+              Library <LuChevronRight size={13} /> Overview
+            </div>
             <div className="workspace-empty">
-              <span className="empty-icon"><LuBookOpen size={32} strokeWidth={1.25} /></span>
+              <span className="empty-icon">
+                <LuBookOpen size={32} strokeWidth={1.25} />
+              </span>
               <p className="eyebrow">Your spellbook</p>
               <h2>A little magic awaits</h2>
-              <p>Select a wizard from the library to explore<br />their spells and casting history.</p>
+              <p>
+                Select a wizard from the library to explore
+                <br />
+                their spells and casting history.
+              </p>
             </div>
           </>
         )}
