@@ -1,8 +1,9 @@
 import { useState } from "react"
 import { useWizards } from "../hooks/useWizards"
-import { LuBookOpen, LuSparkles } from "react-icons/lu"
+import { LuSparkles } from "react-icons/lu"
 import { type Wizard } from "../../bindings/changeme"
 import { WizardCard } from "./WizardCard"
+import { SpellBook } from "./SpellBook"
 
 export const Sidebar = ({
   onSetCurrentWizard,
@@ -29,8 +30,8 @@ export const Sidebar = ({
       aria-label="Wizard library"
     >
       <header className="flex items-center gap-2.75 px-5 pt-3 pb-6.5 max-[760px]:pb-4">
-        <span className="inline-flex size-8.75 shrink-0 items-center justify-center rounded-[9px] border border-divider bg-surface text-accent">
-          <LuBookOpen size={19} />
+        <span className="inline-flex size-8.75 items-center justify-center text-accent">
+          <SpellBook />
         </span>
         <div>
           <h1 className="text-[17px] font-[650] tracking-[-0.6px]">
