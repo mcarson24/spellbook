@@ -16,8 +16,8 @@ export const SpellBook = ({ size = 32 }: { size?: number }) => {
     >
       <title id={`${id}-title`}>Spell Book</title>
       <desc id={`${id}-description`}>
-        A solid closed book with rounded binding, a page inset, and sparkles cut
-        out of its cover.
+        A solid closed book with rounded binding, a narrow spine seam, a page
+        inset, and sparkles cut out of its cover.
       </desc>
       <defs>
         <mask
@@ -30,6 +30,13 @@ export const SpellBook = ({ size = 32 }: { size?: number }) => {
           style={{ maskType: "luminance" }}
         >
           <rect width="448" height="512" fill="white" />
+          <path
+            d="M80 48v288"
+            fill="none"
+            stroke="black"
+            strokeWidth="18"
+            strokeLinecap="round"
+          />
           <g
             transform="translate(108 60) scale(11)"
             fill="none"
