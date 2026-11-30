@@ -1,8 +1,8 @@
-import { HousePill } from "./HousePill"
 import { useState } from "react"
 import { useWizards } from "../hooks/useWizards"
-import { LuBookOpen, LuChevronRight, LuSparkles } from "react-icons/lu"
+import { LuBookOpen, LuSparkles } from "react-icons/lu"
 import { type Wizard } from "../../bindings/changeme"
+import { WizardCard } from "./WizardCard"
 
 export const Sidebar = ({
   onSetCurrentWizard,
@@ -34,7 +34,7 @@ export const Sidebar = ({
         </span>
         <div>
           <h1 className="text-[17px] font-[650] tracking-[-0.6px]">
-            The Standard Book of Spells<span className="text-accent">.</span>
+            Spell Book<span className="text-accent">.</span>
           </h1>
           <p className="mt-0.5 text-[11px] text-muted">The wizarding archive</p>
         </div>
@@ -64,38 +64,11 @@ export const Sidebar = ({
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 pt-0.5 pb-3 [scrollbar-color:var(--border)_transparent] scrollbar-thin max-[760px]:max-h-57.5 max-[760px]:flex-none">
         {[...wizards].sort(orderByCallbacks[orderBy]).map((wizard) => (
-          <button
-            type="button"
-            onClick={() => onSetCurrentWizard(wizard)}
-            key={wizard.id}
-            aria-pressed={currentWizard?.id === wizard.id}
-            className="group mb-1 flex min-h-19 w-full items-center gap-2.75 rounded-[7px] border border-transparent px-2.5 py-3 text-left transition-colors duration-120 hover:bg-selected aria-pressed:border-divider aria-pressed:bg-surface aria-pressed:shadow-[0_1px_3px_#00000005]"
-          >
-            <span
-              className="grid h-9 w-8 shrink-0 place-items-center rounded-md bg-selected font-[Georgia,serif] text-[13px] text-muted"
-              aria-hidden="true"
-            >
-              {wizard.name
-                .split(" ")
-                .map((name) => name[0])
-                .slice(0, 2)
-                .join("")}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="mb-1.25 block text-xs font-semibold wrap-anywhere">
-                {wizard.name}
-              </span>
-              <HousePill
-                house={wizard.house.name}
-                className="rounded px-1.5 py-0.5 text-[9px]"
-              />
-            </span>
-            <LuChevronRight
-              className="shrink-0 text-muted opacity-0 group-aria-pressed:opacity-100"
-              size={14}
-              aria-hidden="true"
-            />
-          </button>
+          <WizardCard
+            currentWizard={currentWizard}
+            wizard={wizard}
+            onSetCurrentWizard={onSetCurrentWizard}
+          />
         ))}
         {loading && (
           <p className="px-2.5 py-4 text-xs text-muted" role="status">

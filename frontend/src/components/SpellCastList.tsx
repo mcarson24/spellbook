@@ -120,9 +120,6 @@ export const SpellCastList = ({ wizard }: { wizard: Wizard }) => {
             </button>
           ))}
         </div>
-        <span className="text-[11px] text-muted max-[760px]:hidden">
-          {view === "spells" ? "Spell collection" : "Casting frequency"}
-        </span>
       </div>
       <div
         className="relative mx-7 mb-4.5 min-h-0 flex-1 short-window:overflow-y-auto max-[760px]:mx-5 max-[760px]:mb-5 max-[760px]:h-130 max-[760px]:flex-none"
@@ -222,8 +219,8 @@ export const SpellCastList = ({ wizard }: { wizard: Wizard }) => {
       <footer className="flex h-11 shrink-0 items-center justify-between gap-3 border-t border-divider px-7 text-[10px] text-muted max-[760px]:px-5">
         <span role="status">
           {view === "spells" && casts.length
-            ? `${firstCast + 1}–${Math.min(firstCast + pageSize, casts.length)} of ${casts.length} spells`
-            : `${totalSpellsCount} casts recorded`}
+            ? `Showing ${firstCast + 1}–${Math.min(firstCast + pageSize, casts.length)} of ${casts.length} total spells cast`
+            : `${totalSpellsCount} spells cast`}
         </span>
         {view === "spells" && pageCount > 1 ? (
           <div className="flex items-center gap-3 tabular-nums">
