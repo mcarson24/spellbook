@@ -2,6 +2,7 @@ import { useState } from "react"
 import { HousePill } from "./HousePill"
 import { Wizard } from "../../bindings/changeme"
 import { LuChevronRight } from "react-icons/lu"
+import { NullWizard } from "../types"
 
 export const WizardCard = ({
   currentWizard,
@@ -12,14 +13,7 @@ export const WizardCard = ({
   onSetCurrentWizard: Function
   wizard: Wizard
 }) => {
-  const nullWizard: Wizard = {
-    id: 999,
-    name: "",
-    house_id: 0,
-    house: null!,
-    casts: [],
-  }
-  const [hoveredWizard, setHoveredWizard] = useState<Wizard>(nullWizard)
+  const [hoveredWizard, setHoveredWizard] = useState<Wizard>(NullWizard)
 
   return (
     <button
@@ -29,7 +23,7 @@ export const WizardCard = ({
       aria-pressed={currentWizard?.id === wizard.id}
       className="group mb-1 flex min-h-19 w-full items-center gap-2.75 rounded-[7px] border border-transparent px-2.5 py-3 text-left transition-colors duration-120 hover:bg-selected aria-pressed:border-divider aria-pressed:bg-surface aria-pressed:shadow-[0_1px_3px_#00000005]"
       onMouseEnter={() => setHoveredWizard(wizard)}
-      onMouseLeave={() => setHoveredWizard(nullWizard)}
+      onMouseLeave={() => setHoveredWizard(NullWizard)}
     >
       <span
         className={`grid h-9 w-8 shrink-0 place-items-center rounded-md ${hoveredWizard.id == wizard.id && currentWizard.id !== wizard.id ? "bg-sidebar" : "bg-selected"} font-[Georgia,serif] text-[13px] text-muted`}

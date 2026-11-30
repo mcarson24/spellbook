@@ -2,20 +2,15 @@ import { useState } from "react"
 import { LuBookOpen, LuChevronRight } from "react-icons/lu"
 import { SpellCastList } from "./components/SpellCastList"
 import { type Wizard } from "../bindings/changeme"
+import { NullWizard } from "./types"
 
 import "./styles.css"
 import { Sidebar } from "./components/Sidebar"
 
 export default () => {
   // TODO: Add more sort by options (number of unique spells cast and total number of casts)
-  const nullWizard: Wizard = {
-    id: 999,
-    name: "",
-    house_id: 0,
-    house: null!,
-    casts: [],
-  }
-  const [currentWizard, setCurrentWizard] = useState<Wizard>(nullWizard)
+
+  const [currentWizard, setCurrentWizard] = useState<Wizard>(NullWizard)
 
   return (
     <div className="grid h-dvh grid-cols-[272px_minmax(0,1fr)] bg-canvas text-[13px] text-ink narrow-desktop:grid-cols-[232px_minmax(0,1fr)] max-[760px]:flex max-[760px]:h-auto max-[760px]:min-h-dvh max-[760px]:flex-col">
