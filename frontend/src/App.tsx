@@ -23,7 +23,7 @@ export default () => {
         onSetCurrentWizard={setCurrentWizard}
         currentWizard={currentWizard}
       />
-      <main className="flex h-full min-h-0 min-w-0 flex-col max-[760px]:h-auto max-[760px]:min-h-[500px]">
+      <main className="flex h-full min-h-0 min-w-0 flex-col max-[760px]:h-auto max-[760px]:min-h-125">
         {currentWizard.name.length ? (
           <SpellCastList key={currentWizard.id} wizard={currentWizard} />
         ) : (
@@ -31,14 +31,14 @@ export default () => {
             <div className="flex h-12 shrink-0 items-center gap-2.5 border-b border-divider px-7 text-[11px] text-muted [-webkit-app-region:drag] [--wails-draggable:drag] short-window:h-10 max-[760px]:px-5">
               Library <LuChevronRight size={13} /> Overview
             </div>
-            <div className="flex h-full min-h-0 flex-1 flex-col items-center justify-center p-6 text-center max-[760px]:min-h-[300px]">
-              <span className="mb-[25px] inline-flex size-[72px] items-center justify-center rounded-[18px] border border-divider bg-surface text-accent">
+            <div className="flex h-full min-h-0 flex-1 flex-col items-center justify-center p-6 text-center max-[760px]:min-h-75">
+              <span className="mb-6.25 inline-flex size-18 items-center justify-center rounded-[18px] border border-divider bg-surface text-accent">
                 <LuBookOpen size={32} strokeWidth={1.25} />
               </span>
               <p className="text-[10px] font-semibold tracking-[0.13em] text-muted uppercase">
                 Your spellbook
               </p>
-              <h2 className="mt-[9px] mb-[11px] font-[Georgia,serif] text-[27px]">
+              <h2 className="mt-2.25 mb-2.75 font-[Georgia,serif] text-[27px]">
                 A little magic awaits
               </h2>
               <p className="text-xs leading-[1.8] text-muted">
