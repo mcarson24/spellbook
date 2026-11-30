@@ -25,6 +25,7 @@ const categoryStyles: Record<string, string> = {
   hex: "bg-sky-50 text-sky-700 dark:bg-sky-400/10 dark:text-sky-300",
   transfiguration:
     "bg-purple-50 text-purple-700 dark:bg-purple-400/10 dark:text-purple-300",
+  jinx: "bg-rose-50 text-rose-700 dark:bg-rose-400/10 dark:text-rose-300",
 }
 
 export const SpellCard = ({ cast }: SpellProps) => {
