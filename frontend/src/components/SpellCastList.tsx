@@ -72,13 +72,13 @@ export const SpellCastList = ({ wizard }: { wizard: Wizard }) => {
         Library <LuChevronRight size={13} />{" "}
         <span className="truncate">{wizard.name}</span>
       </div>
-      <header className="flex items-center justify-between gap-5 px-7 pt-[25px] pb-[22px] short-window:py-2.5 max-[760px]:flex-wrap max-[760px]:p-5">
+      <header className="flex items-center justify-between gap-5 px-7 pt-6.25 pb-5.5 short-window:py-2.5 max-[760px]:flex-wrap max-[760px]:p-5">
         <div>
           <p className="text-[10px] font-semibold tracking-[0.13em] text-muted uppercase">
             Wizard profile
           </p>
-          <div className="mt-[5px] flex flex-wrap items-center gap-3">
-            <h2 className="text-[clamp(20px,2vw,27px)] font-semibold tracking-[-0.8px] [overflow-wrap:anywhere] short-window:text-xl">
+          <div className="mt-1.25 flex flex-wrap items-center gap-3">
+            <h2 className="text-[clamp(20px,2vw,27px)] font-semibold tracking-[-0.8px] wrap:anywhere short-window:text-xl">
               {wizard.name}
             </h2>
             <HousePill
@@ -88,13 +88,13 @@ export const SpellCastList = ({ wizard }: { wizard: Wizard }) => {
           </div>
         </div>
         <div className="flex shrink-0 gap-6 narrow-desktop:gap-3.5">
-          <div className="flex flex-col items-center gap-[3px]">
+          <div className="flex flex-col items-center gap-0.75">
             <strong className="text-[21px] font-medium tabular-nums">
               {casts.length}
             </strong>
             <span className="text-[10px] text-muted">Unique spells</span>
           </div>
-          <div className="flex flex-col items-center gap-[3px]">
+          <div className="flex flex-col items-center gap-0.75">
             <strong className="text-[21px] font-medium tabular-nums">
               {totalSpellsCount}
             </strong>
@@ -102,9 +102,9 @@ export const SpellCastList = ({ wizard }: { wizard: Wizard }) => {
           </div>
         </div>
       </header>
-      <div className="flex items-center justify-between gap-3 px-7 pb-[17px] short-window:pb-2.5 max-[760px]:px-5 max-[760px]:pb-4">
+      <div className="flex items-center justify-between gap-3 px-7 pb-4.25 short-window:pb-2.5 max-[760px]:px-5 max-[760px]:pb-4">
         <div
-          className="flex gap-[3px] rounded-[7px] border border-divider bg-sidebar p-[3px]"
+          className="flex gap-0.75 rounded-[7px] border border-divider bg-sidebar p-0.75"
           role="group"
           aria-label="Spell view"
         >
@@ -114,7 +114,7 @@ export const SpellCastList = ({ wizard }: { wizard: Wizard }) => {
               type="button"
               aria-pressed={view === id}
               onClick={() => setView(id)}
-              className="flex items-center gap-[7px] rounded border border-transparent px-[13px] py-[5px] text-[11px] text-muted aria-pressed:border-divider aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_#00000008]"
+              className="flex items-center gap-1.75 rounded border border-transparent px-3.25 py-1.25 text-[11px] text-muted aria-pressed:border-divider aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_#00000008]"
             >
               <Icon size={14} /> {label}
             </button>
@@ -125,12 +125,12 @@ export const SpellCastList = ({ wizard }: { wizard: Wizard }) => {
         </span>
       </div>
       <div
-        className="relative mx-7 mb-[18px] min-h-0 flex-1 short-window:overflow-y-auto max-[760px]:mx-5 max-[760px]:mb-5 max-[760px]:h-[520px] max-[760px]:flex-none"
+        className="relative mx-7 mb-4.5 min-h-0 flex-1 short-window:overflow-y-auto max-[760px]:mx-5 max-[760px]:mb-5 max-[760px]:h-130 max-[760px]:flex-none"
         ref={contentRef}
       >
         {!casts.length ? (
-          <div className="flex h-full min-h-0 flex-1 flex-col items-center justify-center p-6 text-center max-[760px]:min-h-[300px]">
-            <h3 className="mt-[9px] mb-[11px] font-[Georgia,serif] text-[27px]">
+          <div className="flex h-full min-h-0 flex-1 flex-col items-center justify-center p-6 text-center max-[760px]:min-h-75">
+            <h3 className="mt-2.25 mb-2.75 font-[Georgia,serif] text-[27px]">
               No spells recorded
             </h3>
             <p className="text-xs leading-[1.8] text-muted">
@@ -139,7 +139,7 @@ export const SpellCastList = ({ wizard }: { wizard: Wizard }) => {
           </div>
         ) : view === "spells" ? (
           <div
-            className="grid h-full grid-cols-[repeat(var(--spell-columns),minmax(0,1fr))] grid-rows-[repeat(var(--spell-rows),minmax(0,1fr))] gap-3.5 short-window:min-h-[220px]"
+            className="grid h-full grid-cols-[repeat(var(--spell-columns),minmax(0,1fr))] grid-rows-[repeat(var(--spell-rows),minmax(0,1fr))] gap-3.5 short-window:min-h-55"
             style={
               {
                 "--spell-columns": grid.columns,
@@ -152,7 +152,7 @@ export const SpellCastList = ({ wizard }: { wizard: Wizard }) => {
             ))}
           </div>
         ) : (
-          <div className="flex h-full flex-col rounded-lg border border-divider bg-surface p-5 short-window:min-h-[220px]">
+          <div className="flex h-full flex-col rounded-lg border border-divider bg-surface p-5 short-window:min-h-55">
             <div className="flex flex-wrap justify-between gap-2 pb-5">
               <h3 className="text-[13px] font-semibold">Casting frequency</h3>
               <span className="text-[11px] text-muted">
@@ -228,7 +228,7 @@ export const SpellCastList = ({ wizard }: { wizard: Wizard }) => {
         {view === "spells" && pageCount > 1 ? (
           <div className="flex items-center gap-3 tabular-nums">
             <button
-              className="grid size-[25px] place-items-center rounded border border-divider bg-surface text-ink enabled:hover:bg-selected disabled:opacity-35"
+              className="grid size-6.25 place-items-center rounded border border-divider bg-surface text-ink enabled:hover:bg-selected disabled:opacity-35"
               type="button"
               aria-label="Previous spell page"
               disabled={currentPage === 0}
@@ -240,7 +240,7 @@ export const SpellCastList = ({ wizard }: { wizard: Wizard }) => {
               {currentPage + 1} / {pageCount}
             </span>
             <button
-              className="grid size-[25px] place-items-center rounded border border-divider bg-surface text-ink enabled:hover:bg-selected disabled:opacity-35"
+              className="grid size-6.25 place-items-center rounded border border-divider bg-surface text-ink enabled:hover:bg-selected disabled:opacity-35"
               type="button"
               aria-label="Next spell page"
               disabled={currentPage === pageCount - 1}

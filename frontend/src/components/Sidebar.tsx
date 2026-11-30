@@ -25,11 +25,11 @@ export const Sidebar = ({
 
   return (
     <aside
-      className="flex min-h-0 flex-col border-r border-divider bg-sidebar pt-[46px] max-[760px]:border-r-0 max-[760px]:border-b"
+      className="flex min-h-0 flex-col border-r border-divider bg-sidebar pt-11.5 max-[760px]:border-r-0 max-[760px]:border-b"
       aria-label="Wizard library"
     >
-      <header className="flex items-center gap-[11px] px-5 pt-3 pb-[26px] max-[760px]:pb-4">
-        <span className="inline-flex size-[35px] shrink-0 items-center justify-center rounded-[9px] border border-divider bg-surface text-accent">
+      <header className="flex items-center gap-2.75 px-5 pt-3 pb-6.5 max-[760px]:pb-4">
+        <span className="inline-flex size-8.75 shrink-0 items-center justify-center rounded-[9px] border border-divider bg-surface text-accent">
           <LuBookOpen size={19} />
         </span>
         <div>
@@ -39,15 +39,15 @@ export const Sidebar = ({
           <p className="mt-0.5 text-[11px] text-muted">The wizarding archive</p>
         </div>
       </header>
-      <div className="flex items-center justify-between gap-2 px-[19px] pb-2.5">
+      <div className="flex items-center justify-between gap-2 px-4.75 pb-2.5">
         <h2 className="text-[11px] font-semibold tracking-[0.08em] text-muted uppercase">
           Wizards{" "}
-          <span className="ml-[5px] text-[10px] tabular-nums">
+          <span className="ml-1.25 text-[10px] tabular-nums">
             {wizards.length}
           </span>
         </h2>
         <select
-          className="max-w-[90px] rounded p-[3px] text-[11px] text-muted"
+          className="max-w-22.5 rounded p-0.75 text-[11px] text-muted"
           aria-label="Sort wizards"
           value={orderBy}
           onChange={(event) =>
@@ -62,14 +62,14 @@ export const Sidebar = ({
           </option>
         </select>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 pt-0.5 pb-3 [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin] max-[760px]:max-h-[230px] max-[760px]:flex-none">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 pt-0.5 pb-3 [scrollbar-color:var(--border)_transparent] scrollbar-thin max-[760px]:max-h-57.5 max-[760px]:flex-none">
         {[...wizards].sort(orderByCallbacks[orderBy]).map((wizard) => (
           <button
             type="button"
             onClick={() => onSetCurrentWizard(wizard)}
             key={wizard.id}
             aria-pressed={currentWizard?.id === wizard.id}
-            className="group mb-1 flex min-h-[76px] w-full items-center gap-[11px] rounded-[7px] border border-transparent px-2.5 py-3 text-left transition-colors duration-[120ms] hover:bg-selected aria-pressed:border-divider aria-pressed:bg-surface aria-pressed:shadow-[0_1px_3px_#00000005]"
+            className="group mb-1 flex min-h-19 w-full items-center gap-2.75 rounded-[7px] border border-transparent px-2.5 py-3 text-left transition-colors duration-120 hover:bg-selected aria-pressed:border-divider aria-pressed:bg-surface aria-pressed:shadow-[0_1px_3px_#00000005]"
           >
             <span
               className="grid h-9 w-8 shrink-0 place-items-center rounded-md bg-selected font-[Georgia,serif] text-[13px] text-muted"
@@ -82,7 +82,7 @@ export const Sidebar = ({
                 .join("")}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="mb-[5px] block text-xs font-semibold [overflow-wrap:anywhere]">
+              <span className="mb-1.25 block text-xs font-semibold wrap-anywhere">
                 {wizard.name}
               </span>
               <HousePill
@@ -113,7 +113,7 @@ export const Sidebar = ({
           </p>
         )}
       </div>
-      <footer className="flex items-center gap-[7px] border-t border-divider px-5 py-3.5 text-[10px] text-muted max-[760px]:hidden">
+      <footer className="flex items-center gap-1.75 border-t border-divider px-5 py-3.5 text-[10px] text-muted max-[760px]:hidden">
         <LuSparkles size={13} /> The Standard Book of Spells
       </footer>
     </aside>
