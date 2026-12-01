@@ -8,8 +8,6 @@ import "./styles.css"
 import { Sidebar } from "./components/Sidebar"
 
 export default () => {
-  // TODO: Add more sort by options (number of unique spells cast and total number of casts)
-
   const [currentWizard, setCurrentWizard] = useState<Wizard>(NullWizard)
 
   return (

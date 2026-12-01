@@ -15,6 +15,7 @@ export const Sidebar = ({
   const [orderBy, setOrderBy] = useState<"wizard" | "house">("wizard")
   const { wizards, loading, loadError } = useWizards()
 
+  // TODO: Add more sort by options (number of unique spells cast and total number of casts)
   const orderByCallbacks: {
     house: (a: Wizard, b: Wizard) => number
     wizard: (a: Wizard, b: Wizard) => number
